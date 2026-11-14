@@ -1,14 +1,29 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import styles from './Nav.module.css';
 import { useCarrito } from './context/CartContext';
+import { useSearch } from './context/SearchContext';
 import React from 'react';
 
 export const Nav = () => {
-  // Consumimos el carrito desde el contexto
+  // Consumimos los contextos
   const { carrito } = useCarrito();
+  const { busqueda, setBusqueda } = useSearch();
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  // Calculamos la cantidad total de items sumando la propiedad 'quantity' de cada uno
+  // Calculamos la cantidad total de items sumando la propiedad 'quantity'
   const totalItems = carrito.reduce((acc, prod) => acc + (Number(prod.quantity) || 0), 0);
+
+  // Manejador del buscador y redirección automática al catálogo
+  const handleSearch = (e) => {
+    const texto = e.target.value;
+    setBusqueda(texto);
+
+    // Si escribe desde otra vista, lo lleva a productos para ver los resultados
+    if (location.pathname !== "/productos") {
+      navigate("/productos");
+    }
+  };
   
   return (
     <section className={styles.header}>
@@ -27,6 +42,24 @@ export const Nav = () => {
           <li>
             <Link to="/panel" className={styles.link}>Panel</Link>
           </li>
+          
+          {/* Campo de búsqueda integrado */}
+          <li className={styles.searchItem}>
+            <input
+              type="search"
+              placeholder="Buscar productos..."
+              value={busqueda}
+              onChange={handleSearch}
+              aria-label="Buscar productos"
+              style={{
+                padding: '6px 12px',
+                borderRadius: '4px',
+                border: '1px solid #ccc',
+                fontSize: '0.9rem'
+              }}
+            />
+          </li>
+
           <li>
             <Link to="/carrito" className={styles.link}>
               <svg
