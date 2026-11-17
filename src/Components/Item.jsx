@@ -33,7 +33,8 @@ export const Item = ({ producto }) => {
         </div>
 
         {/* Enlace opcional para ver el detalle completo */}
-        <Link to={`/producto/${id}`} className={styles.detailLink}>
+        <Link to={`/producto/${id}`} className={styles.detailLink}
+        aria-label={`Ver detalle de ${title}`}>
           Ver Detalle
         </Link>
       </div>

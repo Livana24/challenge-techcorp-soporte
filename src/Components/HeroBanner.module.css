@@ -20,7 +20,7 @@
 }
 
 .backgroundVideo {
-  position: relative;
+  position: absolute; /* Cambiado de relative a absolute para que cubra bien el fondo */
   top: 50%;
   left: 50%;
   min-width: 100%;
@@ -47,18 +47,24 @@
   z-index: 3;
   text-align: center;
   color: #ffffff;
-  padding: 20px 5px;
+  padding: 20px 15px; /* Padding lateral para evitar que el texto pegue contra los bordes en móviles */
+  max-width: 900px;
+  /* Evita desbordamiento de texto */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .title {
-  font-size: 2.3rem;
+  /* Tamaño adaptable: Mínimo 1.5rem, ideal 4vw, máximo 2.3rem */
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
   font-weight: 700;
   margin-bottom: 10px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .subtitle {
-  font-size: 1.15rem;
+  /* Tamaño adaptable para que no sature en celulares */
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
   font-weight: 400;
   color: #f3f4f6;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);

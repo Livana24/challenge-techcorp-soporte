@@ -90,25 +90,6 @@ export const CarritoPage = () => {
                   </button>
                 </div>
 
-             {/*  <div>
-                  <p style={{ margin: '0 0 5px 0', color: '#059669', fontWeight: 'bold' }}>
-                    Subtotal: {formatCurrency(subtotal)}
-                  </p>
-                  <button 
-                    onClick={() => eliminarDelCarrito(producto.id)}
-                    style={{ 
-                      background: '#ef4444', 
-                      color: 'white', 
-                      border: 'none', 
-                      padding: '4px 8px', 
-                      borderRadius: '4px', 
-                      cursor: 'pointer',
-                      fontSize: '0.75rem'
-                    }}
-                  >
-                    Eliminar
-                  </button>
-                </div> */}
                 <div>
   <p style={{ margin: '0 0 5px 0', color: '#059669', fontWeight: 'bold' }}>
     Subtotal: {formatCurrency(subtotal)}
