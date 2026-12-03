@@ -1,16 +1,26 @@
-import { Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 import { Nav } from "./Components/Nav";
-import Footer from "./Components/Footer"; 
+import Footer from "./Components/Footer";
 import { Home } from "./Components/Home/Home";
-import { ProductosPage } from "./pages/ProductosPage";
-import { CarritoPage } from "./pages/CarritoPage";
-import { ProductoDetallePage } from "./pages/ProductoDetallePage";
-import Cupon from './Components/Cupon';
-import Contacto from "./Components/Contacto";
-import Login from "./pages/Login";
-import Registro from "./pages/Registro";
-import Panel from "./pages/Panel";
 import RutaProtegida from "./Components/RutaProtegida";
+
+const ProductosPage = lazy(() =>
+  import("./pages/ProductosPage").then((m) => ({ default: m.ProductosPage }))
+);
+const CarritoPage = lazy(() =>
+  import("./pages/CarritoPage").then((m) => ({ default: m.CarritoPage }))
+);
+const ProductoDetallePage = lazy(() =>
+  import("./pages/ProductoDetallePage").then((m) => ({
+    default: m.ProductoDetallePage,
+  }))
+);
+const Cupon = lazy(() => import("./Components/Cupon"));
+const Contacto = lazy(() => import("./Components/Contacto"));
+const Login = lazy(() => import("./pages/Login"));
+const Registro = lazy(() => import("./pages/Registro"));
+const Panel = lazy(() => import("./pages/Panel"));
 
 function App() {
   return (
@@ -19,24 +29,26 @@ function App() {
       <Nav />
 
       {/* Las rutas gestionan las páginas */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/productos" element={<ProductosPage />} />
-        <Route path="/carrito" element={<CarritoPage />} />
-        <Route path="/producto/:id" element={<ProductoDetallePage />} />
-        <Route path="/cupones" element={<Cupon />} />
-        <Route path="/contacto" element={<Contacto />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/registro" element={<Registro />} />
-        <Route 
-          path="/panel" 
-          element={
-            <RutaProtegida rolesPermitidos={['admin']}>
-              <Panel />
-            </RutaProtegida>
-          } 
-        />
-      </Routes>
+      <Suspense fallback={<p>Cargando vista...</p>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/productos" element={<ProductosPage />} />
+          <Route path="/carrito" element={<CarritoPage />} />
+          <Route path="/producto/:id" element={<ProductoDetallePage />} />
+          <Route path="/cupones" element={<Cupon />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
+          <Route
+            path="/panel"
+            element={
+              <RutaProtegida rolesPermitidos={["admin"]}>
+                <Panel />
+              </RutaProtegida>
+            }
+          />
+        </Routes>
+      </Suspense>
 
       {/* El pie de página abarca todo el ancho */}
       <Footer />

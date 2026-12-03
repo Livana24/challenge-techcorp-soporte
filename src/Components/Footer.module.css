@@ -1,19 +1,29 @@
 .footer {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   background-color: #1a202c;
   color: #e2e8f0;
   padding: 40px 20px;
-  margin-top: 50px;
+  margin: 50px 0 0 0;
   font-family: sans-serif;
-  width: 100%;
-box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
+  box-sizing: border-box;
+}
+
+.column {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .column h3 {
@@ -29,6 +39,7 @@ box-sizing: border-box;
   font-size: 0.9rem;
   margin-bottom: 10px;
   color: #cbd5e0;
+  overflow-wrap: anywhere;
 }
 
 .linksList {
@@ -64,6 +75,9 @@ box-sizing: border-box;
   border: 1px solid #4a5568;
   background: #2d3748;
   color: #fff;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
 }
 
 .newsletter button {
@@ -74,13 +88,15 @@ box-sizing: border-box;
   border-radius: 4px;
   cursor: pointer;
   font-weight: bold;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
 }
 
 .newsletter button:hover {
   background-color: #2b6cb0;
 }
 
-/* Estilos para las tarjetas del equipo */
 .teamGrid {
   display: flex;
   flex-direction: column;
@@ -94,11 +110,14 @@ box-sizing: border-box;
   padding: 8px 12px;
   border-radius: 6px;
   gap: 12px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .cardImg {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -106,6 +125,7 @@ box-sizing: border-box;
 .cardInfo {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .cardName {
@@ -118,4 +138,29 @@ box-sizing: border-box;
 .cardRole {
   font-size: 0.75rem;
   color: #a0aec0;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    width: 100%;
+    max-width: 100%;
+    padding: 32px 16px;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    gap: 24px;
+  }
+
+  .column {
+    width: 100%;
+  }
+
+  .newsletter input,
+  .newsletter button {
+    width: 100%;
+  }
 }

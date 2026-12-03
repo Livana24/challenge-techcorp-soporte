@@ -1,27 +1,43 @@
 import React, { useState, useEffect } from "react";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, query, limit } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { Item } from "./Item";
 import styles from "./ItemListContainer.module.css";
 
-export const ItemListContainer = () => {
+export const ItemListContainer = ({ maxItems = 12 }) => {
   const [productos, setProductos] = useState([]);
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let activo = true;
+
     const fetchProductos = async () => {
       try {
-        const resp = await getDocs(collection(db, "productos"));
+        const consulta = maxItems
+          ? query(collection(db, "productos"), limit(maxItems))
+          : collection(db, "productos");
+        const resp = await getDocs(consulta);
+        if (!activo) return;
+
         setProductos(resp.docs.map((d) => ({ ...d.data(), id: d.id })));
       } catch (error) {
-        console.error("Error al cargar productos:", error);
+        if (activo) {
+          console.error("Error al cargar productos:", error);
+        }
       } finally {
-        setLoading(false);
+        if (activo) {
+          setLoading(false);
+        }
       }
     };
+
     fetchProductos();
-  }, []);
+
+    return () => {
+      activo = false;
+    };
+  }, [maxItems]);
 
   const productosFiltrados = categoriaSeleccionada
     ? productos.filter(

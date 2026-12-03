@@ -15,6 +15,7 @@
   font-size: 1.5rem;
   font-weight: bold;
   margin: 0;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -26,10 +27,12 @@
   display: flex;
   align-items: center;
   gap: 20px;
+  min-width: 0;
 }
 
 .navbar {
   display: flex;
+  min-width: 0;
 }
 
 .navLinks {
@@ -39,6 +42,7 @@
   margin: 0;
   padding: 0;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .link {
@@ -46,6 +50,7 @@
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
+  white-space: nowrap;
 }
 
 .link:hover {
@@ -57,6 +62,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
 }
 
 .navDerecha input {
@@ -65,4 +71,44 @@
   border: 1px solid #ccc;
   outline: none;
   font-family: "Poppins", sans-serif;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .navIzquierda {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .navLinks {
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .navDerecha {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .navDerecha input {
+    flex: 1 1 160px;
+    width: 100%;
+  }
 }

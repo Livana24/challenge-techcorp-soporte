@@ -1,20 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
 body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: "Poppins", sans-serif;
   background-color: #fff;
-  margin: 0 auto;
-  /* max-width: 1200px; */
+  margin: 0;
 }
 
 /* Contenedor general de la página de productos */
 .productos-container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
@@ -32,11 +38,12 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
-  padding: 0; /* Ya tiene padding el contenedor padre .productos-container */
+  padding: 0;
 }
 
 /* Tarjeta individual de cada producto */
 .producto-card {
+  min-width: 0;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
@@ -56,9 +63,36 @@ body {
 
 /* Ajuste de las imágenes dentro de las tarjetas */
 .producto-card img {
+  display: block;
   width: 100%;
+  max-width: 100%;
   height: 200px;
   object-fit: cover;
   border-radius: 6px;
   margin-bottom: 12px;
+}
+
+/* Ajustes exclusivos para mobile (no afecta escritorio) */
+@media (max-width: 767px) {
+  .productos-container {
+    padding: 14px 12px;
+  }
+
+  .productos-container h2 {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+  }
+
+  .grid-productos {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 12px;
+  }
+
+  .producto-card {
+    padding: 10px;
+  }
+
+  .producto-card img {
+    height: 145px;
+  }
 }

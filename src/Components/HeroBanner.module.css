@@ -8,7 +8,7 @@
   margin-left: -50vw !important;
   margin-right: -50vw !important;
   box-sizing: border-box !important;
-  
+
   /* Estilos visuales y diseño */
   border-radius: 0 !important;
   min-height: 380px;
@@ -17,10 +17,11 @@
   justify-content: center;
   overflow: hidden;
   margin-bottom: 0;
+  color: #ffffff;
 }
 
 .backgroundVideo {
-  position: absolute; /* Cambiado de relative a absolute para que cubra bien el fondo */
+  position: absolute;
   top: 50%;
   left: 50%;
   min-width: 100%;
@@ -38,7 +39,10 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(15, 78, 160, 0.45);
+  background: linear-gradient(
+    rgba(15, 23, 42, 0.72),
+    rgba(15, 23, 42, 0.82)
+  );
   z-index: 2;
 }
 
@@ -47,15 +51,13 @@
   z-index: 3;
   text-align: center;
   color: #ffffff;
-  padding: 20px 15px; /* Padding lateral para evitar que el texto pegue contra los bordes en móviles */
+  padding: 20px 15px;
   max-width: 900px;
-  /* Evita desbordamiento de texto */
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
 
 .title {
-  /* Tamaño adaptable: Mínimo 1.5rem, ideal 4vw, máximo 2.3rem */
   font-size: clamp(1.5rem, 4vw, 2.3rem);
   font-weight: 700;
   margin-bottom: 10px;
@@ -63,9 +65,8 @@
 }
 
 .subtitle {
-  /* Tamaño adaptable para que no sature en celulares */
   font-size: clamp(0.95rem, 2vw, 1.15rem);
   font-weight: 400;
-  color: #f3f4f6;
+  color: #f8fafc;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
